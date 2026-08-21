@@ -1,0 +1,28 @@
+# Time To Ready — pinned to versions verified working on Python 3.14.7 (Windows + Linux)
+Flask==3.1.3
+Werkzeug==3.1.8
+Flask-SocketIO==5.6.1
+python-socketio==5.16.4
+python-engineio==4.13.5
+Flask-SQLAlchemy==3.1.1
+SQLAlchemy==2.0.52
+Flask-Login==0.6.3
+Flask-Limiter==4.1.1
+Flask-WTF==1.3.0
+python-dotenv==1.2.3
+Pillow==12.3.0
+
+# Real-time transport.
+# gevent is REQUIRED: it is the only async mode verified to complete a genuine
+# WebSocket upgrade on this stack. Under the Werkzeug dev server (threading mode)
+# the upgrade fails with HTTP 400 and Socket.IO silently degrades to long-polling,
+# which adds latency to WebRTC signalling.
+gevent==26.8.0
+gevent-websocket==0.10.1
+greenlet==3.5.5
+
+# Production WSGI server (Linux/macOS). On Windows use `python run.py`.
+gunicorn==23.0.0; sys_platform != "win32"
+
+# Optional: SMS login notification. App runs fine without it (logs a warning).
+twilio==9.11.0
